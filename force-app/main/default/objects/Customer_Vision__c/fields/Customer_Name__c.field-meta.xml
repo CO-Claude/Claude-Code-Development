@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Name__c</fullName>
+    <description
+  >Name of the customer. The standard Name field holds the auto number, so the customer's name is stored here.</description>
+    <inlineHelpText>Enter the customer's full name.</inlineHelpText>
+    <label>Customer Name</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>
