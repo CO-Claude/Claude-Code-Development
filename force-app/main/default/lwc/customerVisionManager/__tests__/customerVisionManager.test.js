@@ -216,4 +216,67 @@ describe("c-customer-vision-manager", () => {
         .selectedName
     ).toBe("Second");
   });
+
+  it("shows the details and list of the selected Account", async () => {
+    const element = render();
+
+    selectAccount(element, "001000000000001", "First");
+    await flush();
+
+    expect(
+      element.shadowRoot.querySelector("c-customer-vision-account-details")
+        .recordId
+    ).toBe("001000000000001");
+    expect(
+      element.shadowRoot.querySelector("c-customer-vision-list").accountId
+    ).toBe("001000000000001");
+    expect(element.shadowRoot.querySelector(".empty")).toBeNull();
+  });
+
+  it("includes the saved record in the refreshed list", async () => {
+    const element = render();
+    emitPermissions(false, true);
+    selectAccount(element, "001000000000001", "First");
+    await flush();
+    button(element, "vision").click();
+    await flush();
+    const saved = { Id: "a01000000000002", Name: "0002" };
+    getVisions.mockResolvedValue({
+      hasAccess: true,
+      hasMore: false,
+      records: [saved, VISION]
+    });
+
+    save(element, saved.Id, { Account__c: "001000000000001" });
+    await flush();
+
+    const rows = element.shadowRoot
+      .querySelector("c-customer-vision-list")
+      .shadowRoot.querySelectorAll(".record");
+    expect(Array.from(rows).map((row) => row.dataset.id)).toEqual([
+      saved.Id,
+      VISION.Id
+    ]);
+    expect(element.shadowRoot.querySelector(".success").textContent).toBe(
+      "Customer Vision created."
+    );
+  });
+
+  it.each(["account", "vision"])(
+    "saves nothing when the %s form is cancelled",
+    async (type) => {
+      const element = render();
+      emitPermissions(true, true);
+      await flush();
+      button(element, type).click();
+      await flush();
+
+      form(element).dispatchEvent(new CustomEvent("cancel"));
+      await flush();
+
+      expect(form(element)).toBeNull();
+      expect(element.shadowRoot.querySelector(".success").textContent).toBe("");
+      expect(notifyRecordUpdateAvailable).not.toHaveBeenCalled();
+    }
+  );
 });

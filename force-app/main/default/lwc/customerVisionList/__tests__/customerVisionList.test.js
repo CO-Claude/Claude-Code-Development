@@ -153,4 +153,41 @@ describe("c-customer-vision-list", () => {
     expect(message).toContain("We could not load");
     expect(message).not.toContain("internal detail");
   });
+
+  it("adds the next records after the first 50", async () => {
+    const records = Array.from({ length: 51 }, (_, index) =>
+      vision(`id${index}`, `${1000 - index}`)
+    );
+    getVisions.mockResolvedValueOnce(page(records.slice(0, 50), true));
+    getVisions.mockResolvedValueOnce(page(records.slice(50)));
+    const element = render();
+    await flush();
+    expect(numbers(element)).toHaveLength(50);
+
+    element.shadowRoot.querySelector(".load-more").click();
+    await flush();
+
+    expect(numbers(element)).toHaveLength(51);
+    expect(status(element)).toBe("51 records shown.");
+  });
+
+  it("shows matches for a number search, then a name search", async () => {
+    jest.useFakeTimers();
+    getVisions.mockResolvedValueOnce(page([]));
+    getVisions.mockResolvedValueOnce(page([vision("a", "0001")]));
+    getVisions.mockResolvedValueOnce(page([vision("b", "0002")]));
+    const element = render();
+    await flush();
+
+    search(element, "0001");
+    jest.runAllTimers();
+    await flush();
+    expect(numbers(element)).toEqual(["0001"]);
+
+    search(element, "Ada");
+    jest.runAllTimers();
+    await flush();
+    expect(numbers(element)).toEqual(["0002"]);
+    expect(getVisions.mock.calls[2][0].searchTerm).toBe("Ada");
+  });
 });
