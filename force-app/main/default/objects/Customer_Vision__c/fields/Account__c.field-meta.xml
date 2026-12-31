@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description
+  >Account that this Customer Vision record belongs to. An Account with Customer Vision records cannot be deleted.</description>
+    <inlineHelpText
+  >Select the Account this customer vision belongs to.</inlineHelpText>
+    <label>Account</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Customer Visions</relationshipLabel>
+    <relationshipName>Customer_Visions</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>
