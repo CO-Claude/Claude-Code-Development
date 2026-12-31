@@ -1,5 +1,7 @@
 import { createElement } from "lwc";
 import CustomerVisionManager from "c/customerVisionManager";
+import { getRecord, notifyRecordUpdateAvailable } from "lightning/uiRecordApi";
+import { getObjectInfo } from "lightning/uiObjectInfoApi";
 import getVisions from "@salesforce/apex/CustomerVisionController.getVisions";
 
 jest.mock(
@@ -91,5 +93,127 @@ describe("c-customer-vision-manager", () => {
     expect(details.vision).toBeUndefined();
     expect(list.selectedId).toBeUndefined();
     expect(list.accountId).toBe("001000000000002");
+  });
+
+  const button = (element, action) =>
+    element.shadowRoot.querySelector(`[data-action="${action}"]`);
+  const form = (element) =>
+    element.shadowRoot.querySelector("c-customer-vision-record-form");
+
+  function emitPermissions(account, vision) {
+    getObjectInfo.emit(
+      { createable: account },
+      (config) => config.objectApiName.objectApiName === "Account"
+    );
+    getObjectInfo.emit(
+      { createable: vision },
+      (config) => config.objectApiName.objectApiName === "Customer_Vision__c"
+    );
+  }
+
+  function save(element, recordId, values) {
+    form(element).dispatchEvent(
+      new CustomEvent("saved", { detail: { recordId, values } })
+    );
+  }
+
+  it("shows only the create actions the user has permission for", async () => {
+    const element = render();
+    await flush();
+    expect(button(element, "account")).toBeNull();
+    expect(button(element, "vision")).toBeNull();
+
+    emitPermissions(false, true);
+    await flush();
+
+    expect(button(element, "account")).toBeNull();
+    expect(button(element, "vision")).not.toBeNull();
+  });
+
+  it("prefills the selected Account and closes the form on Cancel", async () => {
+    const element = render();
+    emitPermissions(true, true);
+    selectAccount(element, "001000000000001", "First");
+    await flush();
+
+    button(element, "vision").click();
+    await flush();
+    expect(form(element).fields[0].value).toBe("001000000000001");
+    expect(form(element).fields[0].required).toBe(true);
+
+    // The stub button has no focus behaviour of its own.
+    const action = button(element, "vision");
+    action.focus = jest.fn();
+    form(element).dispatchEvent(new CustomEvent("cancel"));
+    await flush();
+
+    expect(form(element)).toBeNull();
+    expect(action.focus).toHaveBeenCalled();
+  });
+
+  it("selects a new Account and refreshes it", async () => {
+    const element = render();
+    emitPermissions(true, true);
+    await flush();
+
+    button(element, "account").click();
+    await flush();
+    save(element, "001000000000003", { Name: "Reef" });
+    await flush();
+
+    const search = element.shadowRoot.querySelector(
+      "c-customer-vision-account-search"
+    );
+    expect(search.selectedName).toBe("Reef");
+    expect(
+      element.shadowRoot.querySelector("c-customer-vision-list").accountId
+    ).toBe("001000000000003");
+    expect(element.shadowRoot.querySelector(".success").textContent).toBe(
+      "Account created."
+    );
+    expect(notifyRecordUpdateAvailable).toHaveBeenCalledWith([
+      { recordId: "001000000000003" }
+    ]);
+    expect(form(element)).toBeNull();
+  });
+
+  it("reloads the list after saving to the selected Account", async () => {
+    const element = render();
+    emitPermissions(false, true);
+    selectAccount(element, "001000000000001", "First");
+    await flush();
+    button(element, "vision").click();
+    await flush();
+    getVisions.mockClear();
+
+    save(element, "a01000000000002", { Account__c: "001000000000001" });
+    await flush();
+
+    expect(getVisions).toHaveBeenCalledTimes(1);
+  });
+
+  it("selects the other Account when the record was saved against it", async () => {
+    const element = render();
+    emitPermissions(false, true);
+    selectAccount(element, "001000000000001", "First");
+    await flush();
+    button(element, "vision").click();
+    await flush();
+    getVisions.mockClear();
+
+    save(element, "a01000000000002", { Account__c: "001000000000002" });
+    await flush();
+    getRecord.emit({
+      id: "001000000000002",
+      fields: { Name: { value: "Second" } }
+    });
+    await flush();
+
+    expect(getVisions).toHaveBeenCalledTimes(1);
+    expect(getVisions.mock.calls[0][0].accountId).toBe("001000000000002");
+    expect(
+      element.shadowRoot.querySelector("c-customer-vision-account-search")
+        .selectedName
+    ).toBe("Second");
   });
 });

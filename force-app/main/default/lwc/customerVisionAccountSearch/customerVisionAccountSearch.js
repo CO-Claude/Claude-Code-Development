@@ -1,4 +1,4 @@
-import { LightningElement } from "lwc";
+import { LightningElement, api } from "lwc";
 import searchAccounts from "@salesforce/apex/CustomerVisionController.searchAccounts";
 
 const MIN_LENGTH = 2;
@@ -13,6 +13,21 @@ export default class CustomerVisionAccountSearch extends LightningElement {
 
   timeoutId;
   requestId = 0;
+  currentName;
+
+  // Shows the name of an Account that was selected elsewhere in the component.
+  @api
+  get selectedName() {
+    return this.currentName;
+  }
+
+  set selectedName(value) {
+    this.currentName = value;
+    if (value) {
+      this.searchTerm = value;
+      this.reset();
+    }
+  }
 
   get hasResults() {
     return this.accounts.length > 0;

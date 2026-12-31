@@ -20,6 +20,30 @@
   padding-bottom: 0.25rem;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+
+  --slds-c-button-brand-color-background: var(--cv-green);
+  --slds-c-button-brand-color-background-hover: var(--cv-green);
+  --slds-c-button-brand-color-border: var(--cv-green);
+  --slds-c-button-brand-color-border-hover: var(--cv-gold);
+  --slds-c-button-text-color: var(--cv-green);
+  --slds-c-button-brand-text-color: var(--cv-white);
+  --slds-c-button-brand-text-color-hover: var(--cv-white);
+}
+
+.success {
+  color: var(--cv-green);
+  font-weight: 700;
+}
+
+.error {
+  color: #8e030f;
+}
+
 .columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
