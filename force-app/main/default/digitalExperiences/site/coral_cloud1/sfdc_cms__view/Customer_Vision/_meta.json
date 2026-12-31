@@ -1,0 +1,5 @@
+{
+  "apiName" : "Customer_Vision",
+  "type" : "sfdc_cms__view",
+  "path" : "views"
+}

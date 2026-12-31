@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "Customer Vision",
+  "contentBody" : {
+    "activeViewId" : "Customer_Vision",
+    "configurationTags" : [ ],
+    "pageAccess" : "RequiresLogin",
+    "routeType" : "custom-customer-vision",
+    "urlPrefix" : "customer-vision"
+  },
+  "urlName" : "customer-vision"
+}
