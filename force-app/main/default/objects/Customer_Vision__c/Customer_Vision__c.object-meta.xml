@@ -5,6 +5,7 @@
   >Stores a customer's name, email and phone. Each record is numbered automatically, starting from 0001.</description>
     <enableReports>true</enableReports>
     <enableSearch>true</enableSearch>
+    <externalSharingModel>Private</externalSharingModel>
     <label>Customer Vision</label>
     <nameField>
         <displayFormat>{0000}</displayFormat>
