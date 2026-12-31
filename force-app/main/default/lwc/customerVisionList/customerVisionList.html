@@ -1,0 +1,76 @@
+<template>
+  <section class="card" aria-label="Customer Vision records">
+    <h3 class="heading">Customer Vision records</h3>
+
+    <lightning-input
+      type="search"
+      label="Search by Customer Vision Number or Customer Name"
+      value={searchTerm}
+      autocomplete="off"
+      onchange={handleSearch}
+    ></lightning-input>
+
+    <template lwc:if={errorMessage}>
+      <p class="error" role="alert">{errorMessage}</p>
+      <lightning-button
+        class="retry"
+        label="Try again"
+        onclick={handleRetry}
+      ></lightning-button>
+    </template>
+    <p class="status" role="status">{statusMessage}</p>
+
+    <ul class="records">
+      <template for:each={rows} for:item="row">
+        <li key={row.record.Id}>
+          <button
+            type="button"
+            class={row.cssClass}
+            data-id={row.record.Id}
+            aria-pressed={row.pressed}
+            onclick={handleSelect}
+          >
+            <span class="line number">
+              <span>{row.record.Name}</span>
+              <template lwc:if={row.isSelected}>
+                <span class="badge">&#10003; Selected</span>
+              </template>
+            </span>
+            <span class="line">
+              <span class="label">Customer Name: </span
+              >{row.record.Customer_Name__c}
+            </span>
+            <span class="line summary">
+              <span class="label">Description: </span
+              >{row.record.Description__c}
+            </span>
+            <span class="line"
+              ><span class="label">Email: </span>{row.record.Email__c}</span
+            >
+            <span class="line"
+              ><span class="label">Phone: </span>{row.record.Phone__c}</span
+            >
+          </button>
+        </li>
+      </template>
+    </ul>
+
+    <template lwc:if={isLoading}>
+      <div class="spinner">
+        <lightning-spinner
+          alternative-text="Loading Customer Vision records"
+          size="small"
+        ></lightning-spinner>
+      </div>
+    </template>
+    <template lwc:if={showLoadMore}>
+      <lightning-button
+        class="load-more"
+        variant="brand"
+        label="Load more"
+        disabled={isLoading}
+        onclick={handleLoadMore}
+      ></lightning-button>
+    </template>
+  </section>
+</template>

@@ -1,0 +1,33 @@
+<template>
+  <section class="card" aria-label="Customer Vision details" aria-live="polite">
+    <h3 class="heading">Customer Vision details</h3>
+
+    <template lwc:if={vision}>
+      <dl>
+        <dt>Customer Name</dt>
+        <dd data-field="customerName">{vision.Customer_Name__c}</dd>
+        <dt>Description</dt>
+        <dd data-field="description" class="description">
+          {vision.Description__c}
+        </dd>
+        <dt>Email</dt>
+        <dd>
+          <lightning-formatted-email
+            value={vision.Email__c}
+          ></lightning-formatted-email>
+        </dd>
+        <dt>Phone</dt>
+        <dd>
+          <lightning-formatted-phone
+            value={vision.Phone__c}
+          ></lightning-formatted-phone>
+        </dd>
+        <dt>Account</dt>
+        <dd data-field="account">{accountName}</dd>
+      </dl>
+    </template>
+    <template lwc:else>
+      <p>Select a Customer Vision record, or create one, to see its details.</p>
+    </template>
+  </section>
+</template>

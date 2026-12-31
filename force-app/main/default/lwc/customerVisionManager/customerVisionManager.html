@@ -1,0 +1,36 @@
+<template>
+  <div class="manager">
+    <h2 class="title">Customer Vision</h2>
+
+    <c-customer-vision-account-search
+      onaccountselect={handleAccountSelect}
+    ></c-customer-vision-account-search>
+
+    <template lwc:if={accountId}>
+      <div class="columns">
+        <div class="column">
+          <c-customer-vision-account-details
+            record-id={accountId}
+          ></c-customer-vision-account-details>
+          <c-customer-vision-details
+            vision={selectedVision}
+            account-name={accountName}
+          ></c-customer-vision-details>
+        </div>
+        <div class="column">
+          <c-customer-vision-list
+            account-id={accountId}
+            selected-id={selectedVisionId}
+            onvisionselect={handleVisionSelect}
+          ></c-customer-vision-list>
+        </div>
+      </div>
+    </template>
+    <template lwc:else>
+      <p class="empty" role="status">
+        Search for and select an Account to see its details and Customer Vision
+        records.
+      </p>
+    </template>
+  </div>
+</template>
