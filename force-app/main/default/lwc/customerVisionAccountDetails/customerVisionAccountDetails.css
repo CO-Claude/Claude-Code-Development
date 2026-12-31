@@ -1,0 +1,30 @@
+.card {
+  background: var(--cv-white, #ffffff);
+  border: 1px solid var(--cv-gold, #d4af37);
+  border-top-width: 4px;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  color: var(--cv-green, #145a32);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+dt {
+  color: var(--cv-green, #145a32);
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.spinner {
+  position: relative;
+  height: 3rem;
+}
+
+.error {
+  color: #8e030f;
+}

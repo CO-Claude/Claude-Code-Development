@@ -1,0 +1,49 @@
+<template>
+  <section class="card" aria-label="Account details">
+    <h3 class="heading">Account details</h3>
+
+    <template lwc:if={isLoading}>
+      <div class="spinner">
+        <lightning-spinner
+          alternative-text="Loading Account details"
+          size="small"
+        ></lightning-spinner>
+      </div>
+    </template>
+    <template lwc:elseif={errorMessage}>
+      <p class="error" role="alert">{errorMessage}</p>
+    </template>
+    <template lwc:else>
+      <dl>
+        <dt>Account Name</dt>
+        <dd data-field="name">{details.name}</dd>
+        <dt>Phone</dt>
+        <dd>
+          <lightning-formatted-phone
+            value={details.phone}
+          ></lightning-formatted-phone>
+        </dd>
+        <dt>Website</dt>
+        <dd>
+          <lightning-formatted-url
+            value={details.website}
+            target="_blank"
+          ></lightning-formatted-url>
+        </dd>
+        <dt>Industry</dt>
+        <dd data-field="industry">{details.industry}</dd>
+        <dt>Billing Address</dt>
+        <dd>
+          <lightning-formatted-address
+            street={details.street}
+            city={details.city}
+            province={details.state}
+            postal-code={details.postalCode}
+            country={details.country}
+            disabled
+          ></lightning-formatted-address>
+        </dd>
+      </dl>
+    </template>
+  </section>
+</template>

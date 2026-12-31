@@ -1,0 +1,43 @@
+:host {
+  --cv-green: #145a32;
+  --cv-gold: #d4af37;
+  --cv-white: #ffffff;
+
+  display: block;
+}
+
+.manager {
+  background: var(--cv-white);
+  padding: 1rem;
+}
+
+.title {
+  color: var(--cv-green);
+  border-bottom: 3px solid var(--cv-gold);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.25rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.empty {
+  border: 1px dashed var(--cv-gold);
+  margin-top: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
