@@ -36,5 +36,10 @@
         <members>*</members>
         <name>StaticResource</name>
     </types>
+    <types>
+        <members>Customer_Vision_Admin</members>
+        <members>Customer_Vision_Site_User</members>
+        <name>PermissionSet</name>
+    </types>
     <version>68.0</version>
 </Package>
