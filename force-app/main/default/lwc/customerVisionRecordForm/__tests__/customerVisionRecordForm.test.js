@@ -116,4 +116,22 @@ describe("c-customer-vision-record-form", () => {
 
     expect(handler).toHaveBeenCalled();
   });
+
+  it("keeps the entered values when the save fails", async () => {
+    const element = render();
+    const input = find(element, "lightning-input-field");
+    input.value = "Reef";
+    const { form } = submit(element, { Name: "Reef" });
+
+    form.dispatchEvent(
+      new CustomEvent("error", { detail: { message: "Save failed." } })
+    );
+    await flush();
+
+    expect(find(element, '[role="alert"]').textContent).toContain(
+      "Save failed."
+    );
+    expect(find(element, "lightning-input-field")).toBe(input);
+    expect(input.value).toBe("Reef");
+  });
 });

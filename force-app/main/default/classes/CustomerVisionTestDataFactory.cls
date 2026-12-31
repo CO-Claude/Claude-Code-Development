@@ -49,6 +49,32 @@ public class CustomerVisionTestDataFactory {
   }
 
   /**
+   * @param alias Short alias, also used to build a unique username.
+   * @param permissionSetName Developer name of a deployed permission set.
+   * @return A Minimum Access - Salesforce user assigned that permission set.
+   */
+  public static User createUserWithPermissionSet(
+    String alias,
+    String permissionSetName
+  ) {
+    User testUser = createUser(alias, false);
+    PermissionSet permissionSet = [
+      SELECT Id
+      FROM PermissionSet
+      WHERE Name = :permissionSetName
+      WITH SYSTEM_MODE
+      LIMIT 1
+    ];
+    System.runAs(new User(Id = UserInfo.getUserId())) {
+      insert as system new PermissionSetAssignment(
+        AssigneeId = testUser.Id,
+        PermissionSetId = permissionSet.Id
+      );
+    }
+    return testUser;
+  }
+
+  /**
    * @param names Account names.
    * @param ownerId Record owner.
    * @return The inserted Accounts, in the order of the names.
