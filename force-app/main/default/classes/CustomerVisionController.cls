@@ -20,7 +20,7 @@ public with sharing class CustomerVisionController {
    * @return Up to 20 matches, and whether the user can read Accounts.
    * @throws AuraHandledException when the query fails.
    */
-  @AuraEnabled(cacheable=true)
+  @AuraEnabled
   public static AccountSearchResult searchAccounts(String searchTerm) {
     AccountSearchResult result = new AccountSearchResult();
     if (!Schema.sObjectType.Account.isAccessible()) {

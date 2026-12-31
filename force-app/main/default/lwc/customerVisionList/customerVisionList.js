@@ -33,6 +33,13 @@ export default class CustomerVisionList extends LightningElement {
     this.reload();
   }
 
+  // Shows the newest records, without a search filter that could hide them.
+  @api
+  refresh() {
+    this.searchTerm = "";
+    this.reload();
+  }
+
   get rows() {
     return this.records.map((record) => {
       const isSelected = record.Id === this.selectedId;

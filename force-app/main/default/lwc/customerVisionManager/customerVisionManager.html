@@ -3,8 +3,53 @@
     <h2 class="title">Customer Vision</h2>
 
     <c-customer-vision-account-search
+      selected-name={accountName}
       onaccountselect={handleAccountSelect}
     ></c-customer-vision-account-search>
+
+    <div class="actions">
+      <template lwc:if={canCreateAccount}>
+        <lightning-button
+          data-action="account"
+          label="New Account"
+          disabled={isFormOpen}
+          onclick={handleNewAccount}
+        ></lightning-button>
+      </template>
+      <template lwc:if={canCreateVision}>
+        <lightning-button
+          data-action="vision"
+          variant="brand"
+          label="New Customer Vision"
+          disabled={isFormOpen}
+          onclick={handleNewVision}
+        ></lightning-button>
+      </template>
+    </div>
+
+    <p class="success" role="status">{successMessage}</p>
+    <template lwc:if={errorMessage}>
+      <p class="error" role="alert">{errorMessage}</p>
+    </template>
+
+    <template lwc:if={isAccountForm}>
+      <c-customer-vision-record-form
+        object-api-name="Account"
+        heading="New Account"
+        fields={openForm.fields}
+        onsaved={handleAccountSaved}
+        oncancel={handleCancel}
+      ></c-customer-vision-record-form>
+    </template>
+    <template lwc:if={isVisionForm}>
+      <c-customer-vision-record-form
+        object-api-name="Customer_Vision__c"
+        heading="New Customer Vision"
+        fields={openForm.fields}
+        onsaved={handleVisionSaved}
+        oncancel={handleCancel}
+      ></c-customer-vision-record-form>
+    </template>
 
     <template lwc:if={accountId}>
       <div class="columns">

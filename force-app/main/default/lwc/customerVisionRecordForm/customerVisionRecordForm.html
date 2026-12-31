@@ -1,0 +1,55 @@
+<template>
+  <section class="card" aria-label={heading}>
+    <h3 class="heading" tabindex="-1" lwc:ref="heading">{heading}</h3>
+
+    <lightning-record-edit-form
+      lwc:ref="form"
+      object-api-name={objectApiName}
+      onsubmit={handleSubmit}
+      onsuccess={handleSuccess}
+      onerror={handleError}
+    >
+      <template lwc:if={hasErrors}>
+        <div class="errors" role="alert">
+          <template for:each={errorMessages} for:item="error">
+            <p key={error.key}>{error.message}</p>
+          </template>
+        </div>
+      </template>
+
+      <template for:each={fields} for:item="field">
+        <lightning-input-field
+          key={field.key}
+          field-name={field.name}
+          value={field.value}
+          required={field.required}
+        ></lightning-input-field>
+      </template>
+
+      <template lwc:if={isSaving}>
+        <div class="spinner">
+          <lightning-spinner
+            alternative-text="Saving"
+            size="small"
+          ></lightning-spinner>
+        </div>
+      </template>
+
+      <div class="buttons">
+        <lightning-button
+          class="save"
+          type="submit"
+          variant="brand"
+          label="Save"
+          disabled={isSaving}
+        ></lightning-button>
+        <lightning-button
+          class="cancel"
+          label="Cancel"
+          disabled={isSaving}
+          onclick={handleCancel}
+        ></lightning-button>
+      </div>
+    </lightning-record-edit-form>
+  </section>
+</template>
